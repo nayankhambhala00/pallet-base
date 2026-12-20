@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Pallet Base design tokens — edit these to re-theme the whole site */
+:root {
+  color-scheme: light;
+
+  --ink: #0c1a3d;
+  --ink-soft: #24386e;
+  --ink-muted: #56617e;
+  --ice: #e2edfb;
+  --mist: #f2f7fd;
+  --paper: #ffffff;
+  --zest: #c6f03a;
+  --tangerine: #ff7a2f;
+  --blush: #ff9fd0;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--mist);
+  --secondary-foreground: var(--ink);
+  --muted: var(--mist);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--zest);
+  --accent-foreground: var(--ink);
+  --destructive: #e5484d;
+  --border: #e3e9f3;
+  --input: #dbe3ef;
+  --ring: var(--ink);
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-ice: var(--ice);
+  --color-mist: var(--mist);
+  --color-paper: var(--paper);
+  --color-zest: var(--zest);
+  --color-tangerine: var(--tangerine);
+  --color-blush: var(--blush);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-card: 1.75rem;
+  --radius-panel: 2.75rem;
+
+  --shadow-panel: 0 1px 2px rgb(12 26 61 / 0.04), 0 12px 32px -8px rgb(12 26 61 / 0.08),
+    0 48px 96px -24px rgb(12 26 61 / 0.12);
+  --shadow-card: 0 1px 2px rgb(12 26 61 / 0.05), 0 18px 40px -16px rgb(12 26 61 / 0.18);
+  --shadow-float: 0 2px 4px rgb(12 26 61 / 0.04), 0 30px 60px -20px rgb(12 26 61 / 0.25);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply font-sans text-ink;
+    background: linear-gradient(180deg, var(--ice) 0%, var(--paper) 75%);
+    background-attachment: fixed;
+    min-height: 100svh;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--ink);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--zest);
+    color: var(--ink);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@utility display {
+  font-weight: 700;
+  letter-spacing: -0.048em;
+  line-height: 0.94;
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 0.58);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / 0.75);
+}
+
+@utility ghost-line {
+  color: transparent;
+  -webkit-text-stroke: 1.25px var(--ghost-color, var(--ink));
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
